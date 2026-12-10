@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services and pricing</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+    <link rel="icon" type="image/png" href="Designer.png">
+</head>
+<body>
+    <div class="top-controls">
+        <button id="dark-mode-toggle" data-translate="darkMode">الوضع الليلي</button>
+        <button id="langToggleBtn">English</button>
+    </div>
+
+    <nav class="navbar">
+        <a href="index.html" data-translate="navHome">الرئيسية</a>
+        <a href="story.html" data-translate="navStory">قصتي</a>
+        <a href="resources.html" data-translate="navResources">المصادر</a>
+        <a href="tips.html" data-translate="navTips">نصائح OctuCode</a>
+        <a href="sellWebsite.html" class="active" data-translate="navServices">الخدمات والأسعار</a>
+    </nav>
+
+    <div class="resources-section">
+        <h2 data-translate="srvTitle">باقات تطوير المواقع وظهورها في محركات البحث</h2>
+        <p data-translate="srvIntro">
+            خطط تصميم المواقع المخصصة وفهرستها في محركات البحث | إعداد: <strong>أحمد حسام</strong><br><br>
+            فيما يلي نظرة عامة على باقات تطوير الويب والظهور في محركات البحث المتاحة. يُبنى كل موقع من الصفر باستخدام HTML5 و CSS3 و JavaScript ليعمل بسلاسة على أجهزة الكمبيوتر والهواتف.
+        </p>
+
+        <div class="resource-card">
+            <div class="resource-info">
+                <h3 data-translate="pkg1Title">موقع صفحة هبوط (Landing Page)</h3>
+                <p data-translate="pkg1Desc">موقع عصري من صفحة واحدة مثالي للملفات الشخصية، البورتفوليو، أو التعريف السريع. يشمل تصميماً متجاوباً وتنسيقاً مخصصاً.</p>
+            </div>
+            <span class="resource-btn" data-translate="pkg1Price">50 درهم</span>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-info">
+                <h3 data-translate="pkg2Title">موقع متعدد الصفحات (Multi-Page)</h3>
+                <p data-translate="pkg2Desc">موقع منظم يضم عدة صفحات مترابطة (مثل الرئيسية، قصتي، المصادر، المشاريع) مع شريط تنقل موحد.</p>
+            </div>
+            <span class="resource-btn" data-translate="pkg2Price">65 درهم</span>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-info">
+                <h3 data-translate="pkg3Title">الأرشفة والظهور على جوجل (Google Search & SEO)</h3>
+                <p data-translate="pkg3Desc">إعداد وتوثيق الموقع بالكامل في Google Search Console، وإضافة بيانات SEO الأساسية ليظهر الموقع في نتائج بحث جوجل.</p>
+            </div>
+            <span class="resource-btn" data-translate="pkg3Price">75 درهم</span>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-info">
+                <h3 data-translate="pkg4Title">الظهور على محركات بحث متعددة</h3>
+                <p data-translate="pkg4Desc">توسيع ظهور الموقع ليشمل محركات بحث متعددة مثل Google و Bing و Yahoo وغيرها من محركات البحث الرئيسية.</p>
+            </div>
+            <span class="resource-btn" data-translate="pkg4Price">97 درهم</span>
+        </div>
+    </div>
+
+    <div class="story-section">
+        <h2 data-translate="notesTitle">ملاحظات مهمة وآلية العمل</h2>
+        <p data-translate="notesText">
+            <strong>• ميزات إضافية:</strong> يمكن إضافة زر الوضع الليلي (Dark Mode) ودعم اللغتين (العربية / الإنجليزية) عند الطلب.<br><br>
+            <strong>• الفرق بين الأرشفة وتصدر النتائج:</strong> تغطي باقات محركات البحث التوثيق التقني والفهرسة وبيانات SEO ليصبح الموقع قابلاً للظهور في البحث، بينما يتحسن ترتيب النتائج تدريجياً حسب المحتوى.<br><br>
+            <strong>• متطلبات البدء:</strong> للبدء في البناء، يرجى مشاركة عنوان الموقع المطلوب، والنصوص، وأي صور أو روابط ترغب في إضافتها.
+        </p>
+    </div>
+
+    <div class="story-section">
+        <h2 data-translate="formTitle">شارك فكرة موقعك واحسب التكلفة</h2>
+        <p data-translate="formIntro">أدخل تفاصيل موقعك واختر المميزات المطلوبة ليتم حساب السعر النهائي تلقائياً:</p>
+
+        <form id="orderForm" class="order-form">
+            <div class="form-group">
+                <label for="projectTitle" data-translate="lblTitle">عنوان الموقع المقترح:</label>
+                <input type="text" id="projectTitle" required data-translate-placeholder="phTitle" placeholder="مثال: موقع تعريفي لمشاريعي">
+            </div>
+
+            <div class="form-group">
+                <label for="projectDesc" data-translate="lblDesc">وصف الفكرة والمحتوى:</label>
+                <textarea id="projectDesc" rows="4" required data-translate-placeholder="phDesc" placeholder="اكتب وصفاً مختصراً لفكرة الموقع والأقسام المطلوبة..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label data-translate="lblType">نوع الموقع:</label>
+                <div class="radio-cards">
+                    <label class="radio-card">
+                        <input type="radio" name="siteType" value="50" data-name="Landing Page (50 AED)" checked>
+                        <div class="radio-card-content">
+                            <span class="radio-title" data-translate="optLanding">موقع صفحة هبوط (Landing Page)</span>
+                            <span class="radio-price">50 AED</span>
+                        </div>
+                    </label>
+
+                    <label class="radio-card">
+                        <input type="radio" name="siteType" value="65" data-name="Multi-Page Website (65 AED)">
+                        <div class="radio-card-content">
+                            <span class="radio-title" data-translate="optMulti">موقع متعدد الصفحات (Multi-Page)</span>
+                            <span class="radio-price">65 AED</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label data-translate="lblFeatures">مميزات إضافية (اختياري):</label>
+                <div class="radio-cards">
+                    <label class="radio-card">
+                        <input type="checkbox" id="featDarkMode" value="0" data-name="Dark Mode">
+                        <div class="radio-card-content">
+                            <span class="radio-title" data-translate="chkDark">إضافة الوضع الليلي (Dark Mode)</span>
+                            <span class="radio-badge" data-translate="badgeOptional">مجاني / عند الطلب</span>
+                        </div>
+                    </label>
+
+                    <label class="radio-card">
+                        <input type="checkbox" id="featBilingual" value="0" data-name="Bilingual (Arabic/English)">
+                        <div class="radio-card-content">
+                            <span class="radio-title" data-translate="chkLang">دعم التبديل بين اللغتين (العربية / الإنجليزية)</span>
+                            <span class="radio-badge" data-translate="badgeOptional">مجاني / عند الطلب</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label data-translate="lblSeo">الظهور في محركات البحث (SEO):</label>
+                <div class="radio-cards">
+                    <label class="radio-card">
+                        <input type="radio" name="seoOption" value="0" data-name="None (0 AED)" checked>
+                        <div class="radio-card-content">
+                            <span class="radio-title" data-translate="optNoSeo">بدون خدمة محركات بحث حالياً</span>
+                            <span class="radio-price">0 AED</span>
+                        </div>
+                    </label>
+
+                    <label class="radio-card">
+                        <input type="radio" name="seoOption" value="75" data-name="Google Search & SEO (75 AED)">
+                        <div class="radio-card-content">
+                            <span class="radio-title" data-translate="optGoogleSeo">الظهور على محرك بحث جوجل فقط (Google Search & SEO)</span>
+                            <span class="radio-price">+75 AED</span>
+                        </div>
+                    </label>
+
+                    <label class="radio-card">
+                        <input type="radio" name="seoOption" value="97" data-name="Multi-Search Engine Indexing (97 AED)">
+                        <div class="radio-card-content">
+                            <span class="radio-title" data-translate="optAllSeo">الظهور على كل محركات البحث (Google, Bing, Yahoo)</span>
+                            <span class="radio-price">+97 AED</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="price-summary">
+                <span data-translate="lblTotal">السعر النهائي التقديري:</span>
+                <strong id="totalPrice">50 AED</strong>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="project-btn" data-translate="btnSendOrder">إرسال الطلب عبر البريد الإلكتروني</button>
+                <button type="button" id="copyOrderBtn" class="btn" data-translate="btnCopyOrder">نسخ تفاصيل الطلب</button>
+            </div>
+            <p id="orderStatus" class="order-status" aria-live="polite"></p>
+        </form>
+    </div>
+
+    <div class="projects-section">
+        <h2 data-translate="ctaTitle">هل أنت مستعد لبيع موقعك؟</h2>
+        <p data-translate="ctaIntro">اختر الباقة المناسبة لك وشارك فكرة مشروعك للبدء!</p>
+        <a href="index.html" class="project-btn" data-translate="ctaBtn">العودة للرئيسية</a>
+    </div>
+
+    <footer>
+        <p data-translate="footer">&copy; 2026 أحمد حسام. بُني بشغف وأساسيات تعلم من <a href="https://octucode.com/web-foundations.html" target="_blank">OctuCode</a>⭐💻</p>
+    </footer>
+</body>
+</html>
