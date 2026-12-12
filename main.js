@@ -57,26 +57,24 @@ const translations = {
         notesTitle: "ملاحظات مهمة وآلية العمل",
         notesText: '<strong>• ميزات إضافية:</strong> يمكن إضافة زر الوضع الليلي (Dark Mode) ودعم اللغتين (العربية / الإنجليزية) عند الطلب.<br><br><strong>• الفرق بين الأرشفة وتصدر النتائج:</strong> تغطي باقات محركات البحث التوثيق التقني والفهرسة وبيانات SEO ليصبح الموقع قابلاً للظهور في البحث، بينما يتحسن ترتيب النتائج تدريجياً حسب المحتوى.<br><br><strong>• متطلبات البدء:</strong> للبدء في البناء، يرجى مشاركة عنوان الموقع المطلوب، والنصوص، وأي صور أو روابط ترغب في إضافتها.',
         formTitle: "شارك فكرة موقعك واحسب التكلفة",
-        formIntro: "أدخل تفاصيل موقعك واختر المميزات المطلوبة ليتم حساب السعر النهائي تلقائياً:",
+        formIntro: "أدخل تفاصيل موقعك واختر الباقة والمميزات المطلوبة ليتم حساب السعر النهائي تلقائياً:",
         lblTitle: "عنوان الموقع المقترح:",
         phTitle: "مثال: موقع تعريفي لمشاريعي",
         lblDesc: "وصف الفكرة والمحتوى:",
         phDesc: "اكتب وصفاً مختصراً لفكرة الموقع والأقسام المطلوبة...",
-        lblType: "نوع الموقع:",
-        optLanding: "موقع صفحة هبوط (Landing Page)",
-        optMulti: "موقع متعدد الصفحات (Multi-Page)",
+        lblPackage: "اختر الباقة المناسبة:",
+        bundle1: "صفحة هبوط + ظهور على جوجل",
+        bundle2: "موقع متعدد الصفحات + ظهور على جوجل",
+        bundle3: "صفحة هبوط + ظهور على محركات بحث متعددة",
+        bundle4: "موقع متعدد الصفحات + ظهور على محركات بحث متعددة",
         lblFeatures: "مميزات إضافية (اختياري):",
         chkDark: "إضافة الوضع الليلي (Dark Mode)",
         chkLang: "دعم التبديل بين اللغتين (العربية / الإنجليزية)",
         badgeOptional: "مجاني / عند الطلب",
-        lblSeo: "الظهور في محركات البحث (SEO):",
-        optNoSeo: "بدون خدمة محركات بحث حالياً",
-        optGoogleSeo: "الظهور على محرك بحث جوجل فقط (Google Search & SEO)",
-        optAllSeo: "الظهور على كل محركات البحث (Google, Bing, Yahoo)",
         lblTotal: "السعر النهائي التقديري:",
         btnSendOrder: "إرسال الطلب عبر البريد الإلكتروني",
         btnCopyOrder: "نسخ تفاصيل الطلب",
-        ctaTitle: "هل أنت مستعد لبيع موقعك؟",
+        ctaTitle: "هل أنت مستعد لبناء موقعك؟",
         ctaIntro: "اختر الباقة المناسبة لك وشارك فكرة مشروعك للبدء!",
         ctaBtn: "العودة للرئيسية"
     },
@@ -138,26 +136,24 @@ const translations = {
         notesTitle: "Important Notes and Workflow",
         notesText: '<strong>• Extra features:</strong> Dark mode and Arabic/English support can be added upon request.<br><br><strong>• Indexing vs. ranking:</strong> Search engine packages cover technical setup, indexing, and SEO data to make the site eligible to appear in search results, while rankings improve gradually based on content.<br><br><strong>• Getting started:</strong> To begin, please provide the desired website address, text, and any images or links you want to add.',
         formTitle: "Share Your Website Idea & Calculate Cost",
-        formIntro: "Enter your website details and select your desired options to calculate the final price automatically:",
+        formIntro: "Enter your website details and select your desired package and features to calculate the final price automatically:",
         lblTitle: "Suggested Website Title:",
         phTitle: "Example: Portfolio website for my projects",
         lblDesc: "Idea & Content Description:",
         phDesc: "Write a brief description of your website idea and the sections you want...",
-        lblType: "Website Type:",
-        optLanding: "Landing Page",
-        optMulti: "Multi-Page Website",
+        lblPackage: "Choose a Package:",
+        bundle1: "Landing Page + Google Search",
+        bundle2: "Multi-Page Website + Google Search",
+        bundle3: "Landing Page + Multiple Search Engines",
+        bundle4: "Multi-Page Website + Multiple Search Engines",
         lblFeatures: "Extra Features (Optional):",
         chkDark: "Add Dark Mode",
         chkLang: "Bilingual Support (Arabic / English)",
         badgeOptional: "Free / On Request",
-        lblSeo: "Search Engine Visibility (SEO):",
-        optNoSeo: "No search engine service for now",
-        optGoogleSeo: "Google Search & SEO Only",
-        optAllSeo: "All Search Engines (Google, Bing, Yahoo)",
         lblTotal: "Estimated Final Price:",
         btnSendOrder: "Send Order via Email",
         btnCopyOrder: "Copy Order Details",
-        ctaTitle: "Ready to sell your website?",
+        ctaTitle: "Ready to build your website?",
         ctaIntro: "Choose the package that suits you and share your project idea to get started!",
         ctaBtn: "Back to Home"
     }
@@ -254,15 +250,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const allInputs = orderForm.querySelectorAll('input[type="radio"], input[type="checkbox"]');
 
     function calculateTotal() {
-        const selectedSiteEl = orderForm.querySelector('input[name="siteType"]:checked');
-        const selectedSeoEl = orderForm.querySelector('input[name="seoOption"]:checked');
-
-        const basePrice = selectedSiteEl ? parseInt(selectedSiteEl.value, 10) : 0;
-        const seoPrice = selectedSeoEl ? parseInt(selectedSeoEl.value, 10) : 0;
+        const selectedBundleEl = orderForm.querySelector('input[name="bundlePackage"]:checked');
+        const bundlePrice = selectedBundleEl ? parseInt(selectedBundleEl.value, 10) : 0;
         const darkPrice = featDarkMode && featDarkMode.checked ? (parseInt(featDarkMode.value, 10) || 0) : 0;
         const langPrice = featBilingual && featBilingual.checked ? (parseInt(featBilingual.value, 10) || 0) : 0;
 
-        const total = basePrice + seoPrice + darkPrice + langPrice;
+        const total = bundlePrice + darkPrice + langPrice;
         if (totalPriceEl) {
             totalPriceEl.textContent = `${total} AED`;
         }
@@ -276,11 +269,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const title = titleInput ? titleInput.value.trim() : "";
         const desc = descInput ? descInput.value.trim() : "";
 
-        const selectedSiteEl = orderForm.querySelector('input[name="siteType"]:checked');
-        const selectedSeoEl = orderForm.querySelector('input[name="seoOption"]:checked');
-
-        const selectedSite = selectedSiteEl ? selectedSiteEl.getAttribute("data-name") : "";
-        const selectedSeo = selectedSeoEl ? selectedSeoEl.getAttribute("data-name") : "";
+        const selectedBundleEl = orderForm.querySelector('input[name="bundlePackage"]:checked');
+        const selectedPackage = selectedBundleEl ? selectedBundleEl.getAttribute("data-name") : "";
 
         const features = [];
         if (featDarkMode && featDarkMode.checked) features.push("Dark Mode");
@@ -292,8 +282,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return {
             title,
             desc,
-            selectedSite,
-            selectedSeo,
+            selectedPackage,
             featuresText,
             finalPrice
         };
@@ -304,15 +293,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (copyOrderBtn) {
         copyOrderBtn.addEventListener("click", async () => {
-            const { title, desc, selectedSite, selectedSeo, featuresText, finalPrice } = buildOrderSummary();
+            const { title, desc, selectedPackage, featuresText, finalPrice } = buildOrderSummary();
             const summaryText =
                 `To: ahmed013javascript@gmail.com\n` +
                 `Subject: New Website Request: ${title || "Custom Project"}\n\n` +
                 `Website Title: ${title || "-"}\n` +
-                `Category: ${selectedSite}\n` +
+                `Selected Package: ${selectedPackage}\n` +
                 `Extra Features: ${featuresText}\n` +
-                `Search Engine Option: ${selectedSeo}\n` +
-                `Estimated Final Price: ${finalPrice} AED\n\n` +
+                `Final Price: ${finalPrice} AED\n\n` +
                 `Project Description:\n${desc || "-"}`;
 
             try {
@@ -335,15 +323,14 @@ document.addEventListener("DOMContentLoaded", () => {
     orderForm.addEventListener("submit", (e) => {
         e.preventDefault();
 
-        const { title, desc, selectedSite, selectedSeo, featuresText, finalPrice } = buildOrderSummary();
+        const { title, desc, selectedPackage, featuresText, finalPrice } = buildOrderSummary();
         const recipient = "ahmed013javascript@gmail.com";
         const subject = `New Website Request: ${title || "Custom Project"}`;
         const body =
             `Website Title: ${title || "-"}\n` +
-            `Category: ${selectedSite}\n` +
+            `Selected Package: ${selectedPackage}\n` +
             `Extra Features: ${featuresText}\n` +
-            `Search Engine Option: ${selectedSeo}\n` +
-            `Estimated Final Price: ${finalPrice} AED\n\n` +
+            `Final Price: ${finalPrice} AED\n\n` +
             `Project Description:\n${desc || "-"}`;
 
         const mailtoUrl =
