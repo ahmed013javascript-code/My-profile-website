@@ -5,7 +5,7 @@ body {
     margin: 40px;
     transition: background-color 0.3s ease, color 0.3s ease;
 }
- 
+
 .top-controls {
     max-width: 900px;
     margin: 0 auto 15px auto;
@@ -507,6 +507,113 @@ body.dark-mode .order-status {
     color: #38bdf8;
 }
 
+/* --- FLOATING PACKAGE CARDS --- */
+.package-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 6px;
+}
+
+.package-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 20px;
+    background-color: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.2s ease, background-color 0.2s ease;
+    font-weight: normal !important;
+}
+
+.package-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.12);
+    border-color: #94a3b8;
+    background-color: #ffffff;
+}
+
+.package-card:has(input[type="radio"]:checked) {
+    transform: translateY(-6px);
+    border-color: #0284c7;
+    background-color: #e0f2fe;
+    box-shadow: 0 14px 28px rgba(2, 132, 199, 0.18);
+}
+
+.package-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.package-card input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #0284c7;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.package-card-title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #0f172a;
+}
+
+.package-card-price {
+    align-self: flex-start;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background-color: #0f172a;
+    color: beige;
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+/* Dark Mode for Floating Package Cards */
+body.dark-mode .package-card {
+    background-color: #0b0f19;
+    border-color: #334155;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .package-card:hover {
+    transform: translateY(-6px);
+    border-color: #475569;
+    background-color: #131b2e;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .package-card:has(input[type="radio"]:checked) {
+    transform: translateY(-6px);
+    border-color: #38bdf8;
+    background-color: rgba(56, 189, 248, 0.14);
+    box-shadow: 0 14px 28px rgba(56, 189, 248, 0.18);
+}
+
+body.dark-mode .package-card input[type="radio"] {
+    accent-color: #38bdf8;
+}
+
+body.dark-mode .package-card-title {
+    color: #f1f5f9;
+}
+
+body.dark-mode .package-card-price {
+    background-color: #38bdf8;
+    color: #0f172a;
+}
+
 /* --- INTERACTIVE RADIO & CHECKBOX CARDS --- */
 .radio-cards {
     display: flex;
@@ -632,3 +739,4 @@ body.dark-mode .radio-badge {
         align-items: flex-start;
     }
 }
+
