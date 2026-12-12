@@ -7,8 +7,6 @@
     <link rel="stylesheet" href="style.css">
     <script src="main.js" defer></script>
     <link rel="icon" type="image/png" href="Designer.png">
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0f172a">
 </head>
 <body>
     <div class="top-controls">
@@ -75,7 +73,7 @@
 
     <div class="story-section">
         <h2 data-translate="formTitle">شارك فكرة موقعك واحسب التكلفة</h2>
-        <p data-translate="formIntro">أدخل تفاصيل موقعك واختر المميزات المطلوبة ليتم حساب السعر النهائي تلقائياً:</p>
+        <p data-translate="formIntro">أدخل تفاصيل موقعك واختر الباقة والمميزات المطلوبة ليتم حساب السعر النهائي تلقائياً:</p>
 
         <form id="orderForm" class="order-form">
             <div class="form-group">
@@ -89,21 +87,37 @@
             </div>
 
             <div class="form-group">
-                <label data-translate="lblType">نوع الموقع:</label>
+                <label data-translate="lblPackage">اختر الباقة المناسبة:</label>
                 <div class="radio-cards">
                     <label class="radio-card">
-                        <input type="radio" name="siteType" value="50" data-name="Landing Page (50 AED)" checked>
+                        <input type="radio" name="bundlePackage" value="75" data-name="Landing Page + Google Indexing (75 AED)" checked>
                         <div class="radio-card-content">
-                            <span class="radio-title" data-translate="optLanding">موقع صفحة هبوط (Landing Page)</span>
-                            <span class="radio-price">50 AED</span>
+                            <span class="radio-title" data-translate="bundle1">صفحة هبوط + ظهور على جوجل</span>
+                            <span class="radio-price">75 AED</span>
                         </div>
                     </label>
 
                     <label class="radio-card">
-                        <input type="radio" name="siteType" value="65" data-name="Multi-Page Website (65 AED)">
+                        <input type="radio" name="bundlePackage" value="90" data-name="Multi-Page + Google Indexing (90 AED)">
                         <div class="radio-card-content">
-                            <span class="radio-title" data-translate="optMulti">موقع متعدد الصفحات (Multi-Page)</span>
-                            <span class="radio-price">65 AED</span>
+                            <span class="radio-title" data-translate="bundle2">موقع متعدد الصفحات + ظهور على جوجل</span>
+                            <span class="radio-price">90 AED</span>
+                        </div>
+                    </label>
+
+                    <label class="radio-card">
+                        <input type="radio" name="bundlePackage" value="97" data-name="Landing Page + Multi-Search Engine Indexing (97 AED)">
+                        <div class="radio-card-content">
+                            <span class="radio-title" data-translate="bundle3">صفحة هبوط + ظهور على محركات بحث متعددة</span>
+                            <span class="radio-price">97 AED</span>
+                        </div>
+                    </label>
+
+                    <label class="radio-card">
+                        <input type="radio" name="bundlePackage" value="112" data-name="Multi-Page + Multi-Search Engine Indexing (112 AED)">
+                        <div class="radio-card-content">
+                            <span class="radio-title" data-translate="bundle4">موقع متعدد الصفحات + ظهور على محركات بحث متعددة</span>
+                            <span class="radio-price">112 AED</span>
                         </div>
                     </label>
                 </div>
@@ -130,38 +144,9 @@
                 </div>
             </div>
 
-            <div class="form-group">
-                <label data-translate="lblSeo">الظهور في محركات البحث (SEO):</label>
-                <div class="radio-cards">
-                    <label class="radio-card">
-                        <input type="radio" name="seoOption" value="0" data-name="None (0 AED)" checked>
-                        <div class="radio-card-content">
-                            <span class="radio-title" data-translate="optNoSeo">بدون خدمة محركات بحث حالياً</span>
-                            <span class="radio-price">0 AED</span>
-                        </div>
-                    </label>
-
-                    <label class="radio-card">
-                        <input type="radio" name="seoOption" value="75" data-name="Google Search & SEO (75 AED)">
-                        <div class="radio-card-content">
-                            <span class="radio-title" data-translate="optGoogleSeo">الظهور على محرك بحث جوجل فقط (Google Search & SEO)</span>
-                            <span class="radio-price">+75 AED</span>
-                        </div>
-                    </label>
-
-                    <label class="radio-card">
-                        <input type="radio" name="seoOption" value="97" data-name="Multi-Search Engine Indexing (97 AED)">
-                        <div class="radio-card-content">
-                            <span class="radio-title" data-translate="optAllSeo">الظهور على كل محركات البحث (Google, Bing, Yahoo)</span>
-                            <span class="radio-price">+97 AED</span>
-                        </div>
-                    </label>
-                </div>
-            </div>
-
             <div class="price-summary">
                 <span data-translate="lblTotal">السعر النهائي التقديري:</span>
-                <strong id="totalPrice">50 AED</strong>
+                <strong id="totalPrice">75 AED</strong>
             </div>
 
             <div class="form-actions">
@@ -173,7 +158,7 @@
     </div>
 
     <div class="projects-section">
-        <h2 data-translate="ctaTitle">هل أنت مستعد لبيع موقعك؟</h2>
+        <h2 data-translate="ctaTitle">هل أنت مستعد لبناء موقعك؟</h2>
         <p data-translate="ctaIntro">اختر الباقة المناسبة لك وشارك فكرة مشروعك للبدء!</p>
         <a href="index.html" class="project-btn" data-translate="ctaBtn">العودة للرئيسية</a>
     </div>
